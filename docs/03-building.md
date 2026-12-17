@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced Evolution X (Android 10) source tree.
+- A synced Android source tree.
 - This repository checked out at `device/samsung/millet3g`.
 - The companion repositories: `device/samsung/millet3g-common`, `android_kernel_samsung_millet3g` at `kernel/`, and the manifest repository wiring the rest.
 - An ARM cross toolchain for the kernel build (the kernel repository documents `arm-linux-androideabi-4.9`).
@@ -15,7 +15,7 @@
 
 ## Placing the repositories
 
-The scripts in this repository resolve the source-tree root as three directories above the repository (`MY_DIR/../../..`). Expected layout inside the Evolution X tree:
+The scripts in this repository resolve the source-tree root as three directories above the repository (`MY_DIR/../../..`). Expected layout inside the Android tree:
 
 ```
 device/samsung/millet3g/          <- this repository
@@ -34,7 +34,7 @@ Run from `device/samsung/millet3g` inside the source tree:
 ./extract-files.sh /path/to/expanded/rom   # or point at an expanded ROM directory
 ```
 
-The script sources `tools/extract-utils/extract_utils.sh` from the Evolution X tree, extracts this tree's blob lists (currently none), delegates to the `millet3g-common` extractor, and finishes by regenerating vendor makefiles. When run outside a Evolution X tree it exits with status 1 and prints `Unable to find helper script` — this behavior was verified in this repository.
+The script sources `tools/extract-utils/extract_utils.sh` from the Android tree, extracts this tree's blob lists (currently none), delegates to the `millet3g-common` extractor, and finishes by regenerating vendor makefiles. When run outside an Android tree it exits with status 1 and prints `Unable to find helper script` — this behavior was verified in this repository.
 
 ## Generating vendor makefiles without a device
 
@@ -46,7 +46,7 @@ Same helper requirements as `extract-files.sh`; it writes the `device.mk`/`Board
 
 ## Building the image
 
-The product targets are `evolution_millet3g-user`, `evolution_millet3g-userdebug`, and `evolution_millet3g-eng` (registered in `AndroidProducts.mk`). Select one with `lunch`/`breakfast` and build with `m` following the standard Android build flow; see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete synced tree and extracted blobs.
+The product targets are `millet3g-user`, `millet3g-userdebug`, and `millet3g-eng` (registered in `AndroidProducts.mk`). Select one with `lunch`/`breakfast` and build with `m` following the standard Android build flow; see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete synced tree and extracted blobs.
 
 ## Verifying this repository alone
 
@@ -62,7 +62,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 | Symptom | Cause | Action |
 | ------- | ----- | ------ |
-| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | Script run outside a synced Evolution X tree | Run from `device/samsung/millet3g` inside the tree |
+| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | Script run outside a synced Android tree | Run from `device/samsung/millet3g` inside the tree |
 | Missing `vendor/samsung/millet3g/BoardConfigVendor.mk` at build time | `setup-makefiles.sh` not run after extraction | Run `./setup-makefiles.sh` |
 | Build cannot find kernel defconfig | Kernel repository not at `kernel/` or defconfig name mismatch in `BoardConfig.mk` | Check `TARGET_KERNEL_CONFIG` against `arch/arm/configs/` in the kernel repo |
 
@@ -76,7 +76,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 ## المتطلبات المسبقة
 
-- شجرة مصدر Evolution X (أندرويد 11) متزامَنة.
+- شجرة مصدر Android (أندرويد 11) متزامَنة.
 - هذا المستودع مسحوبًا في المسار `device/samsung/millet3g`.
 - المستودعات المرافقة: `device/samsung/millet3g-common`، و`android_kernel_samsung_millet3g` في المسار `kernel/`، ومستودع الـ manifest الذي يربط الباقي.
 - سلسلة أدوات عرضية (cross toolchain) لمعمارية ARM لبناء النواة (يوثّق مستودع النواة الإصدار `arm-linux-androideabi-4.9`).
@@ -84,7 +84,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 ## مواضع المستودعات
 
-تحسب السكربتات في هذا المستودع جذر شجرة المصدر على أنه ثلاثة مستويات فوق المستودع (`MY_DIR/../../..`). التخطيط المتوقع داخل شجرة Evolution X:
+تحسب السكربتات في هذا المستودع جذر شجرة المصدر على أنه ثلاثة مستويات فوق المستودع (`MY_DIR/../../..`). التخطيط المتوقع داخل شجرة Android:
 
 ```
 device/samsung/millet3g/          <- هذا المستودع
@@ -103,7 +103,7 @@ vendor/samsung/millet3g-common/   <- تُولَّد عبر سكربتات الش
 ./extract-files.sh /path/to/expanded/rom   # أو وجّه إلى مجلد ROM مفكوك
 ```
 
-يستدعي السكربت الأداة `tools/extract-utils/extract_utils.sh` من شجرة Evolution X، ويستخرج قوائم blobs هذه الشجرة (وهي فارغة حاليًا)، ويفوّض إلى مستخرج `millet3g-common`، ويختم بإعادة توليد ملفات makefiles الخاصة بالمورد. وعند تشغيله خارج شجرة Evolution X يخرج بالرمز 1 ويطبع `Unable to find helper script` — وقد تم التحقق من هذا السلوك في هذا المستودع.
+يستدعي السكربت الأداة `tools/extract-utils/extract_utils.sh` من شجرة Android، ويستخرج قوائم blobs هذه الشجرة (وهي فارغة حاليًا)، ويفوّض إلى مستخرج `millet3g-common`، ويختم بإعادة توليد ملفات makefiles الخاصة بالمورد. وعند تشغيله خارج شجرة Android يخرج بالرمز 1 ويطبع `Unable to find helper script` — وقد تم التحقق من هذا السلوك في هذا المستودع.
 
 ## توليد ملفات makefiles للمورد دون جهاز
 
@@ -115,7 +115,7 @@ vendor/samsung/millet3g-common/   <- تُولَّد عبر سكربتات الش
 
 ## بناء الصورة
 
-أهداف المنتج هي `evolution_millet3g-user` و`evolution_millet3g-userdebug` و`evolution_millet3g-eng` (مسجّلة في `AndroidProducts.mk`). اختر أحدها عبر `lunch`/`breakfast` وابنِ بـ `m` وفق تدفق بناء أندرويد القياسي؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب الشجرة المتزامَنة كاملة والـ blobs المستخرجة.
+أهداف المنتج هي `millet3g-user` و`millet3g-userdebug` و`millet3g-eng` (مسجّلة في `AndroidProducts.mk`). اختر أحدها عبر `lunch`/`breakfast` وابنِ بـ `m` وفق تدفق بناء أندرويد القياسي؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب الشجرة المتزامَنة كاملة والـ blobs المستخرجة.
 
 ## التحقق من هذا المستودع منفردًا
 
@@ -131,7 +131,7 @@ scripts/check-docs.sh                         # اتساق الوثائق
 
 | العَرَض | السبب | الإجراء |
 | ------ | ----- | ------- |
-| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | تشغيل السكربت خارج شجرة Evolution X متزامَنة | شغّله من `device/samsung/millet3g` داخل الشجرة |
+| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | تشغيل السكربت خارج شجرة Android متزامَنة | شغّله من `device/samsung/millet3g` داخل الشجرة |
 | غياب `vendor/samsung/millet3g/BoardConfigVendor.mk` وقت البناء | لم يُشغَّل `setup-makefiles.sh` بعد الاستخراج | شغّل `./setup-makefiles.sh` |
 | فشل إيجاد defconfig النواة أثناء البناء | مستودع النواة ليس في `kernel/` أو اختلاف اسم defconfig في `BoardConfig.mk` | طابق `TARGET_KERNEL_CONFIG` مع `arch/arm/configs/` في مستودع النواة |
 

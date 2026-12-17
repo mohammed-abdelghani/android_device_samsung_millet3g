@@ -15,14 +15,10 @@
 # limitations under the License.
 #
 
-
-
-# Inherit the Evolution X common configuration (provided by vendor/evolution in the Evolution X tree).
-$(call inherit-product, vendor/evolution/config/common_full_phone.mk)
-
+# Inherit the full device definition.
 $(call inherit-product, device/samsung/millet3g/full_millet3g.mk)
 
 PRODUCT_DEVICE := millet3g
-PRODUCT_NAME := evolution_millet3g
+PRODUCT_NAME := millet3g
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung

@@ -23,8 +23,8 @@ TARGET_OTA_ASSERT_DEVICE := millet,millet3g
 DEVICE_MANIFEST_FILE += device/samsung/millet3g/manifest.xml
 
 # Kernel
-TARGET_KERNEL_CONFIG := evolution_millet3g_defconfig
-TARGET_KERNEL_RECOVERY_CONFIG := evolution_millet3g_recovery_defconfig
+TARGET_KERNEL_CONFIG := millet3g_defconfig
+TARGET_KERNEL_RECOVERY_CONFIG := millet3g_recovery_defconfig
 
 # Radio/RIL
 include $(COMMON_PATH)/radio/single/board.mk

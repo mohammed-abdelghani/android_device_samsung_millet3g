@@ -9,7 +9,7 @@
 
 Report suspected security issues privately through GitHub: open a security advisory on this repository, or contact the maintainer through the GitHub profile associated with the repository owner. Do not open public issues for unpatched vulnerabilities.
 
-Include: affected files or components, reproduction steps, and potential impact. This device tree contains no cryptographic code of its own; issues in the kernel should be reported to the kernel repository maintainers, and issues in AOSP/Evolution X components to the upstream projects.
+Include: affected files or components, reproduction steps, and potential impact. This device tree contains no cryptographic code of its own; issues in the kernel should be reported to the kernel repository maintainers, and issues in AOSP/Android components to the upstream projects.
 
 ## Scope notes
 
@@ -28,7 +28,7 @@ Include: affected files or components, reproduction steps, and potential impact.
 
 أبلغ عن الثغرات الأمنية المشتبه بها بشكل خاص عبر GitHub: افتح إشعارًا أمنيًا (security advisory) على هذا المستودع، أو تواصل مع المشرف عبر حساب GitHub المرتبط بمالك المستودع. لا تفتح مشاكل عامة للثغرات غير المُصلَحة.
 
-أرفق: الملفات أو المكونات المتأثرة، وخطوات إعادة الإنتاج، والأثر المحتمل. لا تحتوي شجرة الأجهزة هذه على شيفرة تشفيرية خاصة بها؛ فمشاكل النواة تُبلَّغ لمشرفي مستودع النواة، ومشاكل مكونات AOSP/Evolution X للمشاريع المنبع.
+أرفق: الملفات أو المكونات المتأثرة، وخطوات إعادة الإنتاج، والأثر المحتمل. لا تحتوي شجرة الأجهزة هذه على شيفرة تشفيرية خاصة بها؛ فمشاكل النواة تُبلَّغ لمشرفي مستودع النواة، ومشاكل مكونات AOSP/Android للمشاريع المنبع.
 
 ## ملاحظات النطاق
 

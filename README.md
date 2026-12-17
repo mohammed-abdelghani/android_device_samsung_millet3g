@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Device tree for the Samsung Galaxy Tab 4 8.0 3G (millet3g) running Evolution X.
+Device tree for the Samsung Galaxy Tab 4 8.0 3G (millet3g) running Android.
 
 [العربية](#arabic)
 
@@ -13,14 +13,14 @@ Device tree for the Samsung Galaxy Tab 4 8.0 3G (millet3g) running Evolution X.
 
 ## Overview
 
-This repository is the Evolution X (Android 10) device tree for the Samsung Galaxy Tab 4 8.0 3G, internally named `millet3g` (model SM-T331, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, and the vibrator HIDL manifest required to build a `evolution_millet3g` target inside a synced Evolution X source tree.
+This repository is the Android device tree for the Samsung Galaxy Tab 4 8.0 3G, internally named `millet3g` (model SM-T331, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, and the vibrator HIDL manifest required to build a `millet3g` target inside a synced Android source tree.
 
 Unlike the Wi-Fi-only `milletwifi` sibling, this variant is telephony-capable: the product inherits `full_base_telephony.mk` / `common_full_phone.mk`, the overlay enables the cellular radio access families, `device.mk` pulls in the RIL radio configuration, and `libsec-ril.so` is extracted as a device blob. All proprietary blobs are expected to come from the companion `android_device_samsung_millet3g-common` and `android_vendor_samsung_millet3g` repositories rather than this repository.
 
 ## Status and verification scope
 
-- Verified in this repository: file contents, script syntax (`bash -n`), and the failure mode of the helper scripts when run outside a Evolution X source tree (`./setup-makefiles.sh` exits 1 with "Unable to find helper script").
-- Not verified: a full image build (requires a complete Evolution X source tree plus extracted vendor blobs) and any on-device boot or functionality test. No hardware was attached or modified during documentation. Proprietary blobs have not been extracted yet — SM-T331 stock firmware is required for `extract-files.sh`.
+- Verified in this repository: file contents, script syntax (`bash -n`), and the failure mode of the helper scripts when run outside an Android source tree (`./setup-makefiles.sh` exits 1 with "Unable to find helper script").
+- Not verified: a full image build (requires a complete Android source tree plus extracted vendor blobs) and any on-device boot or functionality test. No hardware was attached or modified during documentation. Proprietary blobs have not been extracted yet — SM-T331 stock firmware is required for `extract-files.sh`.
 
 ## Features
 
@@ -37,42 +37,42 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the build-time role o
 ```mermaid
 flowchart LR
     BL["Bootloader (device stock)"] --> BB["boot / vendor_boot<br/>+ dtbo (if used)"]
-    BB --> K["Kernel (zImage-dtb)<br/>evolution_millet3g"]
+    BB --> K["Kernel (zImage-dtb)<br/>millet3g"]
     K --> DTB["DTB per SKU<br/>(kernel repo)"]
     K --> AU["Android userspace<br/>(this repo + common tree)"]
     K --> VB["Vendor blobs<br/>+ RIL (libsec-ril)"]
 ```
 
-This repository sits in the device-tree layer of the build: it describes the product (`evolution_millet3g`) and contributes makefiles, overlays, and the HIDL manifest. The kernel and its device-tree blobs live in `android_kernel_samsung_millet3g`; proprietary binaries live in the vendor repositories produced by `extract-files.sh`.
+This repository sits in the device-tree layer of the build: it describes the product (`millet3g`) and contributes makefiles, overlays, and the HIDL manifest. The kernel and its device-tree blobs live in `android_kernel_samsung_millet3g`; proprietary binaries live in the vendor repositories produced by `extract-files.sh`.
 
 ## Devices
 
 | Device (codename / model)      | SoC                  | Architecture | DTS file (kernel repo)                                  | defconfig (kernel repo)                    | UART / console            | Storage      | Build verified | Runtime verified | Hardware status        |
 | ------------------------------ | -------------------- | ------------ | ------------------------------------------------------- | ------------------------------------------ | ------------------------- | ------------ | -------------- | ---------------- | ---------------------- |
-| millet3g / SM-T331 (Tab 4 8.0 3G) | Qualcomm Snapdragon 400 (MSM8226) | ARM          | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` (SKU variants r02–r06) | `arch/arm/configs/evolution_millet3g_defconfig` | Not documented in this repository | eMMC (per device spec; not re-verified) | No — full tree not available | No — no emulator target | Not tested on hardware |
+| millet3g / SM-T331 (Tab 4 8.0 3G) | Qualcomm Snapdragon 400 (MSM8226) | ARM          | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` (SKU variants r02–r06) | `arch/arm/configs/millet3g_defconfig` | Not documented in this repository | eMMC (per device spec; not re-verified) | No — full tree not available | No — no emulator target | Not tested on hardware |
 
 ## Getting started
 
-Prerequisites: a synced Evolution X source tree, this repository at `device/samsung/millet3g`, the companion tree at `device/samsung/millet3g-common`, and the vendor repositories at `vendor/samsung/millet3g*` produced by blob extraction.
+Prerequisites: a synced Android source tree, this repository at `device/samsung/millet3g`, the companion tree at `device/samsung/millet3g-common`, and the vendor repositories at `vendor/samsung/millet3g*` produced by blob extraction.
 
 The repository provides two scripts that are meant to run from inside the source tree:
 
 ```bash
-# From device/samsung/millet3g inside the Evolution X tree:
+# From device/samsung/millet3g inside the Android tree:
 ./extract-files.sh            # pulls blobs from a connected device via adb, or pass an expanded ROM path
 ./setup-makefiles.sh          # regenerates vendor makefiles without extracting blobs
 ```
 
-Both scripts require `tools/extract-utils/extract_utils.sh` from the Evolution X tree; run outside the tree they exit with status 1 and the message `Unable to find helper script`. For millet3g the blobs must come from SM-T331 stock firmware (build `T331XXS1BSA2` or newer); some pinned blob hashes may need updating to match the actual firmware revision. The full image build itself was not executed in this repository; the standard Android build flow is described in the [Android source build documentation](https://source.android.com/docs/setup/build/building).
+Both scripts require `tools/extract-utils/extract_utils.sh` from the Android tree; run outside the tree they exit with status 1 and the message `Unable to find helper script`. For millet3g the blobs must come from SM-T331 stock firmware (build `T331XXS1BSA2` or newer); some pinned blob hashes may need updating to match the actual firmware revision. The full image build itself was not executed in this repository; the standard Android build flow is described in the [Android source build documentation](https://source.android.com/docs/setup/build/building).
 
 ## Repository layout
 
 ```
 android_device_samsung_millet3g/
-├── AndroidProducts.mk        # lunch target choices (evolution_millet3g-user/-userdebug/-eng)
+├── AndroidProducts.mk        # lunch target choices (millet3g-user/-userdebug/-eng)
 ├── BoardConfig.mk            # kernel config names, OTA assert devices, radio/RIL include
 ├── device.mk                 # product packages, overlays, vendor inherit
-├── evolution_millet3g.mk     # Evolution X product definition (PRODUCT_NAME/DEVICE)
+├── millet3g.mk     # Android product definition (PRODUCT_NAME/DEVICE)
 ├── full_millet3g.mk          # full product definition (PRODUCT_MODEL SM-T331)
 ├── manifest.xml              # HIDL manifest: android.hardware.vibrator 1.0
 ├── device-proprietary-files.txt  # blob list for this tree (libsec-ril.so)
@@ -85,7 +85,7 @@ android_device_samsung_millet3g/
 
 ## Customizing the device configuration
 
-To change board-level settings, edit `BoardConfig.mk` (kernel defconfig names, OTA assert list, radio include) and the product makefiles (`evolution_millet3g.mk`, `full_millet3g.mk`, `device.mk`). Resource-level changes belong in `overlay/`. See [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) for a field-by-field reference.
+To change board-level settings, edit `BoardConfig.mk` (kernel defconfig names, OTA assert list, radio include) and the product makefiles (`millet3g.mk`, `full_millet3g.mk`, `device.mk`). Resource-level changes belong in `overlay/`. See [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) for a field-by-field reference.
 
 ## Known limitations
 
@@ -102,7 +102,7 @@ Unlocking the bootloader, flashing images, or running `extract-files.sh` against
 
 | Document | Description |
 | -------- | ----------- |
-| [docs/01-architecture.md](docs/01-architecture.md) | Role of each repository component in the Evolution X build |
+| [docs/01-architecture.md](docs/01-architecture.md) | Role of each repository component in the Android build |
 | [docs/03-building.md](docs/03-building.md) | Source-tree placement, blob extraction, and build entry points |
 | [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) | Reference for BoardConfig, product makefiles, overlays, and manifest |
 | [docs/09-hardware-bring-up.md](docs/09-hardware-bring-up.md) | Unexecuted checklist for verifying the device on real hardware |
@@ -120,7 +120,7 @@ The code in this repository is licensed under the Apache License 2.0; see [LICEN
 
 ## Credits
 
-Evolution X project and the CyanogenMod/AOSP heritage noted in file headers; Samsung for the device hardware.
+Android project and the CyanogenMod/AOSP heritage noted in file headers; Samsung for the device hardware.
 
 ---
 
@@ -130,20 +130,20 @@ Evolution X project and the CyanogenMod/AOSP heritage noted in file headers; Sam
 
 ## العربية
 
-شجرة أجهزة (Device Tree) لـ Samsung Galaxy Tab 4 8.0 3G (‏`millet3g`‏) تعمل بنظام Evolution X.
+شجرة أجهزة (Device Tree) لـ Samsung Galaxy Tab 4 8.0 3G (‏`millet3g`‏) تعمل بنظام Android.
 
 [English](#english)
 
 ## نظرة عامة
 
-هذا المستودع هو شجرة أجهزة Evolution X (أندرويد 10) للجهاز Samsung Galaxy Tab 4 8.0 3G، واسمه الداخلي `millet3g` (الطراز SM-T331، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وملف HIDL الخاص بالاهتزاز (vibrator)، وكلها مطلوبة لبناء هدف `evolution_millet3g` داخل شجرة مصدر Evolution X متزامَنة (synced).
+هذا المستودع هو شجرة أجهزة Android (أندرويد 10) للجهاز Samsung Galaxy Tab 4 8.0 3G، واسمه الداخلي `millet3g` (الطراز SM-T331، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وملف HIDL الخاص بالاهتزاز (vibrator)، وكلها مطلوبة لبناء هدف `millet3g` داخل شجرة مصدر Android متزامَنة (synced).
 
 على عكس شقيقته `milletwifi` (Wi-Fi فقط)، هذه النسخة تدعم الاتصال الهاتفي: المنتج يرث `full_base_telephony.mk` / `common_full_phone.mk`، والتراكب يفعّل عائلات الراديو الخلوية، و`device.mk` يضمّن تهيئة RIL، ويتم استخراج `libsec-ril.so` كملف ثنائي خاص بالجهاز. ومن المتوقّع أن تأتي جميع الملفات الثنائية المملوكة من المستودعين المرافقين `android_device_samsung_millet3g-common` و`android_vendor_samsung_millet3g` وليس من هذا المستودع.
 
 ## حالة المشروع ونطاق التحقق
 
-- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وسلوك فشل السكربتات المساعدة عند تشغيلها خارج شجرة مصدر Evolution X (يخرج `./setup-makefiles.sh` بالرمز 1 مع الرسالة "Unable to find helper script").
-- لم يتم التحقق من: بناء صورة كاملة (يتطلب شجرة مصدر Evolution X كاملة بالإضافة إلى ملفات المورد المستخرجة)، وأي اختبار إقلاع أو تشغيل على جهاز فعلي. لم يُوصَل أي عتاد ولم يُعدَّل أثناء كتابة الوثائق. لم تُستخرج الملفات الثنائية بعد — يلزم firmware ستوك لـ SM-T331 لتشغيل `extract-files.sh`.
+- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وسلوك فشل السكربتات المساعدة عند تشغيلها خارج شجرة مصدر Android (يخرج `./setup-makefiles.sh` بالرمز 1 مع الرسالة "Unable to find helper script").
+- لم يتم التحقق من: بناء صورة كاملة (يتطلب شجرة مصدر Android كاملة بالإضافة إلى ملفات المورد المستخرجة)، وأي اختبار إقلاع أو تشغيل على جهاز فعلي. لم يُوصَل أي عتاد ولم يُعدَّل أثناء كتابة الوثائق. لم تُستخرج الملفات الثنائية بعد — يلزم firmware ستوك لـ SM-T331 لتشغيل `extract-files.sh`.
 
 ## المزايا
 
@@ -160,7 +160,7 @@ Evolution X project and the CyanogenMod/AOSP heritage noted in file headers; Sam
 ```
 +------------------+     +---------------------+     +----------------------+
 ||  Bootloader      | --> |  boot / vendor_boot | --> |  Kernel (zImage-dtb) |
-||  (device stock)  |     |  + dtbo (if used)   |     |  evolution_millet3g  |
+||  (device stock)  |     |  + dtbo (if used)   |     |  millet3g  |
 +------------------+     +---------------------+     +----------+-----------+
                                                                 |
                           +-------------------------------------+-------------------------------------+
@@ -173,36 +173,36 @@ Evolution X project and the CyanogenMod/AOSP heritage noted in file headers; Sam
                                                         +----------------+
 ```
 
-يقع هذا المستودع في طبقة شجرة الأجهزة من عملية البناء: فهو يصف المنتج (`evolution_millet3g`) ويساهم بملفات makefiles وطبقات التراكب وملف HIDL. أما النواة وملفات شجرة الأجهزة الثنائية (DTB) فتقع في `android_kernel_samsung_millet3g`، والثنائيات المملوكة في مستودعات المورد الناتجة عن `extract-files.sh`.
+يقع هذا المستودع في طبقة شجرة الأجهزة من عملية البناء: فهو يصف المنتج (`millet3g`) ويساهم بملفات makefiles وطبقات التراكب وملف HIDL. أما النواة وملفات شجرة الأجهزة الثنائية (DTB) فتقع في `android_kernel_samsung_millet3g`، والثنائيات المملوكة في مستودعات المورد الناتجة عن `extract-files.sh`.
 
 ## الأجهزة
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ------------------------------ | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| millet3g / SM-T331 (‏Tab 4 8.0 3G) | Qualcomm Snapdragon 400 (MSM8226) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` (‏متغيرات SKU‏ من r02 إلى r06) | `arch/arm/configs/evolution_millet3g_defconfig` | غير موثّق في هذا المستودع | eMMC (‏وفق مواصفات الجهاز؛ لم يُعَد التحقق) | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| millet3g / SM-T331 (‏Tab 4 8.0 3G) | Qualcomm Snapdragon 400 (MSM8226) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` (‏متغيرات SKU‏ من r02 إلى r06) | `arch/arm/configs/millet3g_defconfig` | غير موثّق في هذا المستودع | eMMC (‏وفق مواصفات الجهاز؛ لم يُعَد التحقق) | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
-المتطلبات: شجرة مصدر Evolution X متزامَنة، هذا المستودع في المسار `device/samsung/millet3g`، والشجرة المشتركة في `device/samsung/millet3g-common`، ومستودعات المورد في `vendor/samsung/millet3g*` الناتجة عن استخراج الملفات الثنائية.
+المتطلبات: شجرة مصدر Android متزامَنة، هذا المستودع في المسار `device/samsung/millet3g`، والشجرة المشتركة في `device/samsung/millet3g-common`، ومستودعات المورد في `vendor/samsung/millet3g*` الناتجة عن استخراج الملفات الثنائية.
 
 يوفّر المستودع سكربتين يُفترض تشغيلهما من داخل شجرة المصدر:
 
 ```bash
-# من داخل device/samsung/millet3g في شجرة Evolution X:
+# من داخل device/samsung/millet3g في شجرة Android:
 ./extract-files.sh            # يسحب الملفات الثنائية من جهاز متصل عبر adb، أو مرّر مسار ROM مفكوك الضغط
 ./setup-makefiles.sh          # يعيد توليد ملفات makefiles الخاصة بالمورد دون استخراج
 ```
 
-كلا السكربتين يتطلبان `tools/extract-utils/extract_utils.sh` من شجرة Evolution X؛ وعند تشغيلهما خارج الشجرة يخرجان بالرمز 1 والرسالة `Unable to find helper script`. بالنسبة لـ millet3g يجب أن تأتي الـ blobs من firmware ستوك لـ SM-T331 (‏الإصدار `T331XXS1BSA2` أو أحدث)؛ وقد تحتاج بعض بصمات الـ blobs المثبَّتة (pinned) إلى تحديث لتطابق إصدار الـ firmware الفعلي. لم يُنفَّذ بناء الصورة الكاملة في هذا المستودع؛ وتوجد وصفة بناء أندرويد القياسية في [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
+كلا السكربتين يتطلبان `tools/extract-utils/extract_utils.sh` من شجرة Android؛ وعند تشغيلهما خارج الشجرة يخرجان بالرمز 1 والرسالة `Unable to find helper script`. بالنسبة لـ millet3g يجب أن تأتي الـ blobs من firmware ستوك لـ SM-T331 (‏الإصدار `T331XXS1BSA2` أو أحدث)؛ وقد تحتاج بعض بصمات الـ blobs المثبَّتة (pinned) إلى تحديث لتطابق إصدار الـ firmware الفعلي. لم يُنفَّذ بناء الصورة الكاملة في هذا المستودع؛ وتوجد وصفة بناء أندرويد القياسية في [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
 
 ## هيكل المستودع
 
 ```
 android_device_samsung_millet3g/
-├── AndroidProducts.mk        # خيارات هدف lunch (‏evolution_millet3g-user/-userdebug/-eng)
+├── AndroidProducts.mk        # خيارات هدف lunch (‏millet3g-user/-userdebug/-eng)
 ├── BoardConfig.mk            # أسماء defconfig للنواة، أجهزة OTA، تضمين radio/RIL
 ├── device.mk                 # حزم المنتج، التراكبات، وراثة المورد
-├── evolution_millet3g.mk     # تعريف منتج Evolution X (‏PRODUCT_NAME/DEVICE)
+├── millet3g.mk     # تعريف منتج Android (‏PRODUCT_NAME/DEVICE)
 ├── full_millet3g.mk          # تعريف المنتج الكامل (‏PRODUCT_MODEL SM-T331)
 ├── manifest.xml              # بيان HIDL: ‏android.hardware.vibrator 1.0
 ├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة (‏libsec-ril.so)
@@ -215,7 +215,7 @@ android_device_samsung_millet3g/
 
 ## تخصيص تهيئة الجهاز
 
-لتغيير إعدادات اللوحة، عدّل `BoardConfig.mk` (أسماء defconfig للنواة، قائمة أجهزة OTA، تضمين radio) وملفات تعريف المنتج (`evolution_millet3g.mk`، `full_millet3g.mk`، `device.mk`). وتخصيصات الموارد تكون في `overlay/`. راجع [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) لمرجع تفصيلي لكل حقل.
+لتغيير إعدادات اللوحة، عدّل `BoardConfig.mk` (أسماء defconfig للنواة، قائمة أجهزة OTA، تضمين radio) وملفات تعريف المنتج (`millet3g.mk`، `full_millet3g.mk`، `device.mk`). وتخصيصات الموارد تكون في `overlay/`. راجع [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) لمرجع تفصيلي لكل حقل.
 
 ## القيود المعروفة
 
@@ -232,7 +232,7 @@ android_device_samsung_millet3g/
 
 | الوثيقة | الوصف |
 | ------- | ----- |
-| [docs/01-architecture.md](docs/01-architecture.md) | دور كل مكوّن في المستودع أثناء بناء Evolution X |
+| [docs/01-architecture.md](docs/01-architecture.md) | دور كل مكوّن في المستودع أثناء بناء Android |
 | [docs/03-building.md](docs/03-building.md) | مواضع شجرة المصدر، واستخراج الملفات الثنائية، ونقاط البناء |
 | [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) | مرجع BoardConfig وملفات تعريف المنتج والتراكبات والـ manifest |
 | [docs/09-hardware-bring-up.md](docs/09-hardware-bring-up.md) | قائمة تحقق غير منفَّذة للتحقق من الجهاز على عتاد حقيقي |
@@ -250,6 +250,6 @@ android_device_samsung_millet3g/
 
 ## الاعتمادات
 
-مشروع Evolution X ونسب CyanogenMod/AOSP المدوّن في رؤوس الملفات؛ وSamsung لعتاد الجهاز.
+مشروع Android ونسب CyanogenMod/AOSP المدوّن في رؤوس الملفات؛ وSamsung لعتاد الجهاز.
 
 </div>
