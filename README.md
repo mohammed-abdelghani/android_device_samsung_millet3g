@@ -13,7 +13,7 @@ Device tree for the Samsung Galaxy Tab 4 8.0 3G (millet3g) running Android.
 
 ## Overview
 
-This repository is the Android device tree for the Samsung Galaxy Tab 4 8.0 3G, internally named `millet3g` (model SM-T331, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, and the vibrator HIDL manifest required to build a `millet3g` target inside a synced Android source tree.
+This repository is the Android device tree for the Samsung Galaxy Tab 4 8.0 3G, internally named `millet3g` (model SM-T331, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, and the vibrator HIDL manifest required to build the `lineage_millet3g` target (/e/OS (Android 10) port) inside a synced Android source tree.
 
 Unlike the Wi-Fi-only `milletwifi` sibling, this variant is telephony-capable: the product inherits `full_base_telephony.mk` / `common_full_phone.mk`, the overlay enables the cellular radio access families, `device.mk` pulls in the RIL radio configuration, and `libsec-ril.so` is extracted as a device blob. All proprietary blobs are expected to come from the companion `android_device_samsung_millet3g-common` and `android_vendor_samsung_millet3g` repositories rather than this repository.
 
@@ -69,10 +69,10 @@ Both scripts require `tools/extract-utils/extract_utils.sh` from the Android tre
 
 ```
 android_device_samsung_millet3g/
-├── AndroidProducts.mk        # lunch target choices (millet3g-user/-userdebug/-eng)
+├── AndroidProducts.mk        # lunch target choices (lineage_millet3g-user/-userdebug/-eng)
 ├── BoardConfig.mk            # kernel config names, OTA assert devices, radio/RIL include
 ├── device.mk                 # product packages, overlays, vendor inherit
-├── millet3g.mk     # Android product definition (PRODUCT_NAME/DEVICE)
+├── lineage_millet3g.mk     # Android product definition (PRODUCT_NAME/DEVICE)
 ├── full_millet3g.mk          # full product definition (PRODUCT_MODEL SM-T331)
 ├── manifest.xml              # HIDL manifest: android.hardware.vibrator 1.0
 ├── device-proprietary-files.txt  # blob list for this tree (libsec-ril.so)
@@ -85,7 +85,7 @@ android_device_samsung_millet3g/
 
 ## Customizing the device configuration
 
-To change board-level settings, edit `BoardConfig.mk` (kernel defconfig names, OTA assert list, radio include) and the product makefiles (`millet3g.mk`, `full_millet3g.mk`, `device.mk`). Resource-level changes belong in `overlay/`. See [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) for a field-by-field reference.
+To change board-level settings, edit `BoardConfig.mk` (kernel defconfig names, OTA assert list, radio include) and the product makefiles (`lineage_millet3g.mk`, `full_millet3g.mk`, `device.mk`). Resource-level changes belong in `overlay/`. See [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) for a field-by-field reference.
 
 ## Known limitations
 
@@ -136,7 +136,7 @@ Android project and the CyanogenMod/AOSP heritage noted in file headers; Samsung
 
 ## نظرة عامة
 
-هذا المستودع هو شجرة أجهزة Android (أندرويد 10) للجهاز Samsung Galaxy Tab 4 8.0 3G، واسمه الداخلي `millet3g` (الطراز SM-T331، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وملف HIDL الخاص بالاهتزاز (vibrator)، وكلها مطلوبة لبناء هدف `millet3g` داخل شجرة مصدر Android متزامَنة (synced).
+هذا المستودع هو شجرة أجهزة Android (أندرويد 10) للجهاز Samsung Galaxy Tab 4 8.0 3G، واسمه الداخلي `millet3g` (الطراز SM-T331، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وملف HIDL الخاص بالاهتزاز (vibrator)، وكلها مطلوبة لبناء هدف `lineage_millet3g` (/e/OS (Android 10)) داخل شجرة مصدر Android متزامَنة (synced).
 
 على عكس شقيقته `milletwifi` (Wi-Fi فقط)، هذه النسخة تدعم الاتصال الهاتفي: المنتج يرث `full_base_telephony.mk` / `common_full_phone.mk`، والتراكب يفعّل عائلات الراديو الخلوية، و`device.mk` يضمّن تهيئة RIL، ويتم استخراج `libsec-ril.so` كملف ثنائي خاص بالجهاز. ومن المتوقّع أن تأتي جميع الملفات الثنائية المملوكة من المستودعين المرافقين `android_device_samsung_millet3g-common` و`android_vendor_samsung_millet3g` وليس من هذا المستودع.
 
@@ -199,10 +199,10 @@ Android project and the CyanogenMod/AOSP heritage noted in file headers; Samsung
 
 ```
 android_device_samsung_millet3g/
-├── AndroidProducts.mk        # خيارات هدف lunch (‏millet3g-user/-userdebug/-eng)
+├── AndroidProducts.mk        # خيارات هدف lunch (‏lineage_millet3g-user/-userdebug/-eng)
 ├── BoardConfig.mk            # أسماء defconfig للنواة، أجهزة OTA، تضمين radio/RIL
 ├── device.mk                 # حزم المنتج، التراكبات، وراثة المورد
-├── millet3g.mk     # تعريف منتج Android (‏PRODUCT_NAME/DEVICE)
+├── lineage_millet3g.mk     # تعريف منتج Android (‏PRODUCT_NAME/DEVICE)
 ├── full_millet3g.mk          # تعريف المنتج الكامل (‏PRODUCT_MODEL SM-T331)
 ├── manifest.xml              # بيان HIDL: ‏android.hardware.vibrator 1.0
 ├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة (‏libsec-ril.so)
@@ -215,7 +215,7 @@ android_device_samsung_millet3g/
 
 ## تخصيص تهيئة الجهاز
 
-لتغيير إعدادات اللوحة، عدّل `BoardConfig.mk` (أسماء defconfig للنواة، قائمة أجهزة OTA، تضمين radio) وملفات تعريف المنتج (`millet3g.mk`، `full_millet3g.mk`، `device.mk`). وتخصيصات الموارد تكون في `overlay/`. راجع [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) لمرجع تفصيلي لكل حقل.
+لتغيير إعدادات اللوحة، عدّل `BoardConfig.mk` (أسماء defconfig للنواة، قائمة أجهزة OTA، تضمين radio) وملفات تعريف المنتج (`lineage_millet3g.mk`، `full_millet3g.mk`، `device.mk`). وتخصيصات الموارد تكون في `overlay/`. راجع [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) لمرجع تفصيلي لكل حقل.
 
 ## القيود المعروفة
 
