@@ -46,7 +46,7 @@ Same helper requirements as `extract-files.sh`; it writes the `device.mk`/`Board
 
 ## Building the image
 
-The product targets are `millet3g-user`, `millet3g-userdebug`, and `millet3g-eng` (registered in `AndroidProducts.mk`). Select one with `lunch`/`breakfast` and build with `m` following the standard Android build flow; see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete synced tree and extracted blobs.
+The product targets are `arrow_millet3g-user`, `arrow_millet3g-userdebug`, and `arrow_millet3g-eng` (registered in `AndroidProducts.mk`). Select one with `lunch`/`breakfast` and build with `m` following the standard Android build flow; see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete synced tree and extracted blobs.
 
 ## Verifying this repository alone
 
@@ -76,7 +76,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 ## المتطلبات المسبقة
 
-- شجرة مصدر Android (أندرويد 11) متزامَنة.
+- شجرة مصدر Android (أندرويد 10) متزامَنة.
 - هذا المستودع مسحوبًا في المسار `device/samsung/millet3g`.
 - المستودعات المرافقة: `device/samsung/millet3g-common`، و`android_kernel_samsung_millet3g` في المسار `kernel/`، ومستودع الـ manifest الذي يربط الباقي.
 - سلسلة أدوات عرضية (cross toolchain) لمعمارية ARM لبناء النواة (يوثّق مستودع النواة الإصدار `arm-linux-androideabi-4.9`).
@@ -115,7 +115,7 @@ vendor/samsung/millet3g-common/   <- تُولَّد عبر سكربتات الش
 
 ## بناء الصورة
 
-أهداف المنتج هي `millet3g-user` و`millet3g-userdebug` و`millet3g-eng` (مسجّلة في `AndroidProducts.mk`). اختر أحدها عبر `lunch`/`breakfast` وابنِ بـ `m` وفق تدفق بناء أندرويد القياسي؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب الشجرة المتزامَنة كاملة والـ blobs المستخرجة.
+أهداف المنتج هي `arrow_millet3g-user` و`arrow_millet3g-userdebug` و`arrow_millet3g-eng` (مسجّلة في `AndroidProducts.mk`). اختر أحدها عبر `lunch`/`breakfast` وابنِ بـ `m` وفق تدفق بناء أندرويد القياسي؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب الشجرة المتزامَنة كاملة والـ blobs المستخرجة.
 
 ## التحقق من هذا المستودع منفردًا
 
