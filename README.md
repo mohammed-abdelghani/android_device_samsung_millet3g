@@ -136,7 +136,7 @@ Android project and the CyanogenMod/AOSP heritage noted in file headers; Samsung
 
 ## نظرة عامة
 
-هذا المستودع هو شجرة أجهزة Android (أندرويد 10) للجهاز Samsung Galaxy Tab 4 8.0 3G، واسمه الداخلي `millet3g` (الطراز SM-T331، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وملف HIDL الخاص بالاهتزاز (vibrator)، وكلها مطلوبة لبناء هدف `millet3g` داخل شجرة مصدر Android متزامَنة (synced).
+هذا المستودع هو شجرة أجهزة Android (أندرويد 11) للجهاز Samsung Galaxy Tab 4 8.0 3G، واسمه الداخلي `millet3g` (الطراز SM-T331، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وملف HIDL الخاص بالاهتزاز (vibrator)، وكلها مطلوبة لبناء هدف `millet3g` داخل شجرة مصدر Android متزامَنة (synced).
 
 على عكس شقيقته `milletwifi` (Wi-Fi فقط)، هذه النسخة تدعم الاتصال الهاتفي: المنتج يرث `full_base_telephony.mk` / `common_full_phone.mk`، والتراكب يفعّل عائلات الراديو الخلوية، و`device.mk` يضمّن تهيئة RIL، ويتم استخراج `libsec-ril.so` كملف ثنائي خاص بالجهاز. ومن المتوقّع أن تأتي جميع الملفات الثنائية المملوكة من المستودعين المرافقين `android_device_samsung_millet3g-common` و`android_vendor_samsung_millet3g` وليس من هذا المستودع.
 
