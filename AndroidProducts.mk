@@ -14,9 +14,9 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    device/samsung/millet3g/millet3g.mk
+    device/samsung/millet3g/aosp_millet3g.mk
 
 COMMON_LUNCH_CHOICES := \
-    millet3g-user \
-    millet3g-userdebug \
-    millet3g-eng
+    aosp_millet3g-user \
+    aosp_millet3g-userdebug \
+    aosp_millet3g-eng
