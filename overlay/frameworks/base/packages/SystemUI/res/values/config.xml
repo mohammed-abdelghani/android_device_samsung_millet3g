@@ -21,11 +21,11 @@
      for different hardware and product builds. -->
 <resources>
     <string name="quick_settings_tiles_default" translatable="false">
-        wifi,bt,dnd,rotation,battery,airplane,cast,location,volume_panel
+        wifi,bt,dnd,rotation,battery,cell,airplane,cast,location,volume_panel
     </string>
 
     <!-- Tiles native to System UI. Order should match "quick_settings_tiles_default" -->
     <string name="quick_settings_tiles_stock" translatable="false">
-        wifi,battery,dnd,rotation,bt,airplane,location,hotspot,inversion,saver,work,cast,night,adb_network,ambient_display,caffeine,heads_up,livedisplay,reading_mode,sync,usb_tether,volume_panel,profiles
+        wifi,cell,battery,dnd,rotation,bt,airplane,location,hotspot,inversion,saver,work,cast,night,adb_network,ambient_display,caffeine,heads_up,livedisplay,reading_mode,sync,usb_tether,volume_panel,profiles
     </string>
 </resources>

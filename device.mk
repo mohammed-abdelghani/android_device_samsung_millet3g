@@ -17,23 +17,18 @@
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_default.mk)
 
-# IR Blaster
 PRODUCT_PACKAGES += \
-    android.hardware.ir@1.0-service.samsung
+    android.hardware.vibrator@1.0-impl
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += device/samsung/milletwifi/overlay
-
-# Permissions
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
+DEVICE_PACKAGE_OVERLAYS += device/samsung/millet3g/overlay
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
 # Get non-open-source specific aspects
-$(call inherit-product, vendor/samsung/milletwifi/milletwifi-vendor.mk)
+$(call inherit-product, vendor/samsung/millet3g/millet3g-vendor.mk)
 
 # common millet
-$(call inherit-product, device/samsung/milletwifi-common/millet.mk)
+$(call inherit-product, device/samsung/millet3g-common/millet.mk)

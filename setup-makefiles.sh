@@ -8,8 +8,8 @@
 
 set -e
 
-export DEVICE=milletwifi
-export DEVICE_COMMON=milletwifi-common
+export DEVICE=millet3g
+export DEVICE_COMMON=millet3g-common
 export VENDOR=samsung
 
 # Load extract_utils and do some sanity checks
