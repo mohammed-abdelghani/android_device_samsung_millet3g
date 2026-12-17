@@ -19,8 +19,8 @@
 
 ## Product makefiles
 
-- `AndroidProducts.mk` — defines `PRODUCT_MAKEFILES` pointing at `device/samsung/millet3g/millet3g.mk` and `COMMON_LUNCH_CHOICES` for the three build variants.
-- `millet3g.mk` — sets `PRODUCT_DEVICE`, `PRODUCT_NAME`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`.
+- `AndroidProducts.mk` — defines `PRODUCT_MAKEFILES` pointing at `device/samsung/millet3g/evolution_millet3g.mk` and `COMMON_LUNCH_CHOICES` for the three build variants.
+- `evolution_millet3g.mk` — sets `PRODUCT_DEVICE`, `PRODUCT_NAME`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`.
 - `full_millet3g.mk` — sets `PRODUCT_NAME := full_millet3g`, `PRODUCT_DEVICE := millet3g`, `PRODUCT_BRAND/PRODUCT_MANUFACTURER := samsung`, `PRODUCT_MODEL := SM-T331`.
 - `device.mk` — packages and features: `android.hardware.vibrator@1.0-impl` package, the device overlay path, Soong namespace, and inheritance of vendor and common makefiles.
 
@@ -61,8 +61,8 @@
 
 ## ملفات تعريف المنتج
 
-- `AndroidProducts.mk` — يعرّف `PRODUCT_MAKEFILES` المشير إلى `device/samsung/millet3g/millet3g.mk` و`COMMON_LUNCH_CHOICES` لمتغيرات البناء الثلاث.
-- `millet3g.mk` — يضبط `PRODUCT_DEVICE` و`PRODUCT_NAME` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`.
+- `AndroidProducts.mk` — يعرّف `PRODUCT_MAKEFILES` المشير إلى `device/samsung/millet3g/evolution_millet3g.mk` و`COMMON_LUNCH_CHOICES` لمتغيرات البناء الثلاث.
+- `evolution_millet3g.mk` — يضبط `PRODUCT_DEVICE` و`PRODUCT_NAME` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`.
 - `full_millet3g.mk` — يضبط `PRODUCT_NAME := full_millet3g` و`PRODUCT_DEVICE := millet3g` و`PRODUCT_BRAND/PRODUCT_MANUFACTURER := samsung` و`PRODUCT_MODEL := SM-T331`.
 - `device.mk` — الحزم والميزات: حزمة `android.hardware.vibrator@1.0-impl`، ومسار تراكب الجهاز، ونطاق Soong، ووراثة ملفات makefiles المورد والمشتركة.
 
