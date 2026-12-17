@@ -73,6 +73,7 @@ android_device_samsung_millet3g/
 ├── BoardConfig.mk            # kernel config names, OTA assert devices, radio/RIL include
 ├── device.mk                 # product packages, overlays, vendor inherit
 ├── crdroid_millet3g.mk     # Android product definition (PRODUCT_NAME/DEVICE)
+├── millet3g.mk            # generic product definition (PRODUCT_NAME millet3g)
 ├── full_millet3g.mk          # full product definition (PRODUCT_MODEL SM-T331)
 ├── manifest.xml              # HIDL manifest: android.hardware.vibrator 1.0
 ├── device-proprietary-files.txt  # blob list for this tree (libsec-ril.so)
@@ -203,6 +204,7 @@ android_device_samsung_millet3g/
 ├── BoardConfig.mk            # أسماء defconfig للنواة، أجهزة OTA، تضمين radio/RIL
 ├── device.mk                 # حزم المنتج، التراكبات، وراثة المورد
 ├── crdroid_millet3g.mk     # تعريف منتج Android (‏PRODUCT_NAME/DEVICE)
+├── millet3g.mk            # تعريف منتج عام (‏PRODUCT_NAME‏ millet3g)
 ├── full_millet3g.mk          # تعريف المنتج الكامل (‏PRODUCT_MODEL SM-T331)
 ├── manifest.xml              # بيان HIDL: ‏android.hardware.vibrator 1.0
 ├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة (‏libsec-ril.so)
