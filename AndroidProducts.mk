@@ -14,9 +14,9 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    device/samsung/millet3g/millet3g.mk
+    device/samsung/millet3g/crdroid_millet3g.mk
 
 COMMON_LUNCH_CHOICES := \
-    millet3g-user \
-    millet3g-userdebug \
-    millet3g-eng
+    crdroid_millet3g-user \
+    crdroid_millet3g-userdebug \
+    crdroid_millet3g-eng
