@@ -13,10 +13,10 @@ This document describes how the files in this repository participate in an Andro
 
 | Path | Role |
 | ---- | ---- |
-| `AndroidProducts.mk` | Registers the lunch choices `millet3g-user`, `-userdebug`, and `-eng` through `COMMON_LUNCH_CHOICES`. |
+| `AndroidProducts.mk` | Registers the lunch choices `crdroid_millet3g-user`, `-userdebug`, and `-eng` through `COMMON_LUNCH_CHOICES`. |
 | `BoardConfig.mk` | Board-level configuration: includes `device/samsung/millet3g-common/BoardConfigCommon.mk`, sets `TARGET_OTA_ASSERT_DEVICE` to `millet,millet3g`, selects the `millet3g*` kernel defconfigs, declares `manifest.xml` via `DEVICE_MANIFEST_FILE`, includes `$(COMMON_PATH)/radio/single/board.mk` for the RIL radio configuration, and inherits `vendor/samsung/millet3g/BoardConfigVendor.mk`. |
 | `device.mk` | Product contents: adds `android.hardware.vibrator@1.0-impl`, the device overlay path, the Soong namespace, and inherits `vendor/samsung/millet3g/millet3g-vendor.mk` plus `device/samsung/millet3g-common/millet.mk`. |
-| `millet3g.mk` | Generic product definition: inherits `full_millet3g.mk`, sets `PRODUCT_DEVICE := millet3g`, `PRODUCT_NAME := millet3g`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
+| `crdroid_millet3g.mk` | Generic product definition: inherits `full_millet3g.mk`, sets `PRODUCT_DEVICE := millet3g`, `PRODUCT_NAME := crdroid_millet3g`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
 | `full_millet3g.mk` | Full product definition: inherits `full_base_telephony.mk` and `device.mk`, sets `PRODUCT_NAME := full_millet3g`, `PRODUCT_DEVICE := millet3g`, `PRODUCT_MODEL := SM-T331`. |
 | `manifest.xml` | HIDL manifest declaring `android.hardware.vibrator` version 1.0, interface `IVibrator`, instance `default`, transport `passthrough`. Referenced from `BoardConfig.mk` via `DEVICE_MANIFEST_FILE`. |
 | `device-proprietary-files.txt` | Blob list consumed by `extract-files.sh`; this tree extracts `lib/libsec-ril.so` for the RIL radio stack. |
@@ -28,7 +28,7 @@ This document describes how the files in this repository participate in an Andro
 ## Build flow
 
 1. The build system selects the product through `AndroidProducts.mk` (`millet3g`).
-2. `millet3g.mk` pulls in the telephony-capable common configuration (`common_full_phone.mk`) and `full_millet3g.mk`.
+2. `crdroid_millet3g.mk` pulls in the telephony-capable common configuration (`common_full_phone.mk`) and `full_millet3g.mk`.
 3. `BoardConfig.mk` supplies kernel defconfig names (`millet3g_defconfig`, `millet3g_recovery_defconfig`), the radio/RIL include, the HIDL manifest, and vendor board configuration produced earlier by `setup-makefiles.sh`.
 4. `device.mk` assembles packages, overlays, permissions, and inherits the vendor makefiles that list the proprietary blobs.
 5. The kernel itself is built from `android_kernel_samsung_millet3g` through `AndroidKernel.mk`, which also appends the per-SKU DTBs to `zImage`.
@@ -55,10 +55,10 @@ This document describes how the files in this repository participate in an Andro
 
 | المسار | الدور |
 | ------ | ----- |
-| `AndroidProducts.mk` | يسجّل خيارات lunch وهي `millet3g-user` و`-userdebug` و`-eng` عبر `COMMON_LUNCH_CHOICES`. |
+| `AndroidProducts.mk` | يسجّل خيارات lunch وهي `crdroid_millet3g-user` و`-userdebug` و`-eng` عبر `COMMON_LUNCH_CHOICES`. |
 | `BoardConfig.mk` | تهيئة على مستوى اللوحة: يتضمّن `device/samsung/millet3g-common/BoardConfigCommon.mk`، ويضبط `TARGET_OTA_ASSERT_DEVICE` على `millet,millet3g`، ويختار defconfigَي `millet3g*` للنواة، ويصرّح عن `manifest.xml` عبر `DEVICE_MANIFEST_FILE`، ويتضمّن `$(COMMON_PATH)/radio/single/board.mk` لتهيئة راديو RIL، ويرث `vendor/samsung/millet3g/BoardConfigVendor.mk`. |
 | `device.mk` | محتويات المنتج: يضيف `android.hardware.vibrator@1.0-impl`، ومسار تراكب الجهاز، ونطاق Soong، ويرث `vendor/samsung/millet3g/millet3g-vendor.mk` و`device/samsung/millet3g-common/millet.mk`. |
-| `millet3g.mk` | تعريف منتج عام: يرث `full_millet3g.mk`، ويضبط `PRODUCT_DEVICE := millet3g` و`PRODUCT_NAME := millet3g` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
+| `crdroid_millet3g.mk` | تعريف منتج عام: يرث `full_millet3g.mk`، ويضبط `PRODUCT_DEVICE := millet3g` و`PRODUCT_NAME := crdroid_millet3g` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
 | `full_millet3g.mk` | تعريف المنتج الكامل: يرث `full_base_telephony.mk` و`device.mk`، ويضبط `PRODUCT_NAME := full_millet3g` و`PRODUCT_DEVICE := millet3g` و`PRODUCT_MODEL := SM-T331`. |
 | `manifest.xml` | بيان HIDL يصرّح عن `android.hardware.vibrator` بالإصدار 1.0 والواجهة `IVibrator` والنسخة `default` وناقل `passthrough`. يُشار إليه من `BoardConfig.mk` عبر `DEVICE_MANIFEST_FILE`. |
 | `device-proprietary-files.txt` | قائمة blobs يستهلكها `extract-files.sh`؛ تستخرج هذه الشجرة `lib/libsec-ril.so` لمكدس راديو RIL. |
@@ -70,7 +70,7 @@ This document describes how the files in this repository participate in an Andro
 ## تدفق البناء
 
 1. يختار نظام البناء المنتج عبر `AndroidProducts.mk` (`millet3g`).
-2. يسحب `millet3g.mk` تهيئة الهاتف المشتركة الداعمة للاتصال (`common_full_phone.mk`) و`full_millet3g.mk`.
+2. يسحب `crdroid_millet3g.mk` تهيئة الهاتف المشتركة الداعمة للاتصال (`common_full_phone.mk`) و`full_millet3g.mk`.
 3. يوفّر `BoardConfig.mk` أسماء defconfig للنواة (`millet3g_defconfig` و`millet3g_recovery_defconfig`)، وتضمين radio/RIL، وملف HIDL، وتهيئة بورد المورد المولّدة سابقًا عبر `setup-makefiles.sh`.
 4. يجمع `device.mk` الحزم والتراكبات والأذونات ويرث ملفات makefiles الخاصة بالمورد التي تسرد الملفات الثنائية المملوكة.
 5. تُبنى النواة نفسها من `android_kernel_samsung_millet3g` عبر `AndroidKernel.mk` الذي يلحق أيضًا ملفات DTB لكل SKU إلى `zImage`.
