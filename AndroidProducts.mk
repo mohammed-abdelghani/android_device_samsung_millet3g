@@ -14,9 +14,9 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    device/samsung/millet3g/millet3g.mk
+    device/samsung/millet3g/lineage_millet3g.mk
 
 COMMON_LUNCH_CHOICES := \
-    millet3g-user \
-    millet3g-userdebug \
-    millet3g-eng
+    lineage_millet3g-user \
+    lineage_millet3g-userdebug \
+    lineage_millet3g-eng
