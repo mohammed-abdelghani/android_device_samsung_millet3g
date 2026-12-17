@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Security Policy — android_device_samsung_milletwifi
+# Security Policy — android_device_samsung_millet3g
 
 <a id="english"></a>
 ## English
@@ -13,7 +13,7 @@ Include: affected files or components, reproduction steps, and potential impact.
 
 ## Scope notes
 
-- SELinux policy additions in `sepolicy/` are in scope for policy-weakening reports.
+- SELinux policy additions live in the companion `android_device_samsung_millet3g-common` tree (`sepolicy/`) and are in scope for policy-weakening reports.
 - The device relies on AVB and the stock boot chain; verified-boot bypasses belong to the bootloader/firmware layer and are outside this repository.
 
 ---
@@ -32,7 +32,7 @@ Include: affected files or components, reproduction steps, and potential impact.
 
 ## ملاحظات النطاق
 
-- إضافات سياسة SELinux في `sepolicy/` مشمولة في بلاغات إضعاف السياسة.
+- إضافات سياسة SELinux موجودة في شجرة `android_device_samsung_millet3g-common` المرافقة (`sepolicy/`) وهي مشمولة في بلاغات إضعاف السياسة.
 - يعتمد الجهاز على AVB وسلسلة الإقلاع الأصلية؛ فتجاوزات التحقق من الإقلاع تتبع طبقة المُحمِّل/البرنامج الثابت وهي خارج هذا المستودع.
 
 </div>
